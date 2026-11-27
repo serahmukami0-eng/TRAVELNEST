@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery — TRAVELNEST</title>
+    <meta
+      name="description"
+      content="Browse curated travel photography from Kenya's savannahs, coastal reefs, alpine peaks, and international cities."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-page="gallery">
+    <header id="site-header" class="site-header"></header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <div class="breadcrumb-line">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Gallery</span>
+          </div>
+          <h1>Travel Photo Gallery</h1>
+          <p>
+            Filter moments by travel category and click any photograph to inspect full view and
+            jump straight to booking.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="toolbar">
+            <div class="filter-group" role="tablist" aria-label="Filter gallery photos">
+              <button type="button" class="filter-btn is-active" data-gallery-category="all">
+                All Photos
+              </button>
+              <button type="button" class="filter-btn" data-gallery-category="Safari & Wildlife">
+                Safari &amp; Wildlife
+              </button>
+              <button type="button" class="filter-btn" data-gallery-category="Beach & Island">
+                Beach &amp; Island
+              </button>
+              <button type="button" class="filter-btn" data-gallery-category="Mountains & Lakes">
+                Mountains &amp; Lakes
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-gallery-category="International Cities"
+              >
+                International Cities
+              </button>
+            </div>
+            <a href="destinations.html" class="text-link">View destination prices &rarr;</a>
+          </div>
+
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Accessible Lightbox Modal -->
+    <div
+      id="gallery-lightbox"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      hidden
+    >
+      <div class="modal-dialog">
+        <div class="lightbox-image-wrap">
+          <img id="lightbox-image" src="" alt="" referrerpolicy="no-referrer" />
+        </div>
+        <div class="lightbox-footer">
+          <div>
+            <h3 id="lightbox-title" style="margin-bottom: 0.15rem;"></h3>
+            <p id="lightbox-location" style="margin: 0; font-size: 0.875rem;"></p>
+          </div>
+          <div class="hero-cta-row">
+            <button type="button" id="lightbox-prev-btn" class="btn btn-outline btn-sm">
+              Previous
+            </button>
+            <button type="button" id="lightbox-next-btn" class="btn btn-outline btn-sm">
+              Next
+            </button>
+            <a id="lightbox-book-link" href="booking.html" class="btn btn-primary btn-sm">
+              Book This Trip
+            </a>
+            <button type="button" id="lightbox-close-btn" class="btn btn-navy btn-sm">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer id="site-footer" class="site-footer"></footer>
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

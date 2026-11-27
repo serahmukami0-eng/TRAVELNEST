@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Your Trip — TRAVELNEST</title>
+    <meta
+      name="description"
+      content="Reserve your TRAVELNEST safari, beach holiday, or international package with automatic KES cost calculation and instant confirmation reference."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-page="booking">
+    <header id="site-header" class="site-header"></header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <div class="breadcrumb-line">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Booking System</span>
+          </div>
+          <h1>Reserve Your Journey</h1>
+          <p>
+            Select a destination and tour package to calculate your total cost in Kenyan Shillings
+            and receive an instant booking reference number.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="split-layout">
+            <div>
+              <div id="booking-form-card" class="panel">
+                <h2>Traveller &amp; Trip Details</h2>
+                <p>All fields are validated before saving your reservation to LocalStorage.</p>
+
+                <form id="booking-form" novalidate>
+                  <div class="form-group">
+                    <label for="bk-name" class="form-label">Customer Full Name</label>
+                    <input
+                      type="text"
+                      id="bk-name"
+                      class="form-control"
+                      placeholder="e.g. Brian Kamau"
+                      required
+                    />
+                    <span id="err-bk-name" class="field-error"></span>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="form-group">
+                      <label for="bk-email" class="form-label">Email Address</label>
+                      <input
+                        type="email"
+                        id="bk-email"
+                        class="form-control"
+                        placeholder="you@example.com"
+                        required
+                      />
+                      <span id="err-bk-email" class="field-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="bk-phone" class="form-label">Phone Number</label>
+                      <input
+                        type="tel"
+                        id="bk-phone"
+                        class="form-control"
+                        placeholder="+254 712 345 678"
+                        required
+                      />
+                      <span id="err-bk-phone" class="field-error"></span>
+                    </div>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="form-group">
+                      <label for="bk-destination" class="form-label">Destination</label>
+                      <select id="bk-destination" class="form-control" required></select>
+                      <span id="err-bk-destination" class="field-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="bk-package" class="form-label">Selected Package</label>
+                      <select id="bk-package" class="form-control" required></select>
+                      <span id="err-bk-package" class="field-error"></span>
+                    </div>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="form-group">
+                      <label for="bk-date" class="form-label">Preferred Travel Date</label>
+                      <input type="date" id="bk-date" class="form-control" required />
+                      <span id="err-bk-date" class="field-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="bk-travellers" class="form-label">Number of Travellers</label>
+                      <input
+                        type="number"
+                        id="bk-travellers"
+                        class="form-control"
+                        min="1"
+                        max="20"
+                        value="2"
+                        required
+                      />
+                      <span id="err-bk-travellers" class="field-error"></span>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+                    Confirm &amp; Save Booking
+                  </button>
+                </form>
+              </div>
+
+              <div id="booking-confirmation-card" class="confirmation-card" hidden></div>
+            </div>
+
+            <aside style="display: flex; flex-direction: column; gap: 1.5rem;">
+              <div class="panel panel-sky">
+                <span class="section-kicker">Live Cost Calculator</span>
+                <h3>Estimated Trip Summary</h3>
+                <div class="summary-line">
+                  <span>Destination</span>
+                  <strong id="summary-destination">Not selected</strong>
+                </div>
+                <div class="summary-line">
+                  <span>Selected Package</span>
+                  <strong id="summary-package" style="text-align: right;">Not selected</strong>
+                </div>
+                <div class="summary-line">
+                  <span>Rate Per Traveller</span>
+                  <strong id="summary-unit-price" class="tabular-nums">KES 0</strong>
+                </div>
+                <div class="summary-line">
+                  <span>Travellers</span>
+                  <strong id="summary-travellers" class="tabular-nums">2 Travellers</strong>
+                </div>
+                <div class="summary-total">
+                  <span>Total Cost</span>
+                  <span id="summary-total-cost" class="tabular-nums">KES 0</span>
+                </div>
+              </div>
+
+              <div class="panel">
+                <span class="section-kicker">Browser LocalStorage</span>
+                <h3>Recent Saved Bookings</h3>
+                <div id="recent-local-bookings"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

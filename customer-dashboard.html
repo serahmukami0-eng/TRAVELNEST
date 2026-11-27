@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Dashboard — TRAVELNEST</title>
+    <meta
+      name="description"
+      content="TRAVELNEST Customer Dashboard displaying your saved reservations, travel spend in KES, and quick booking actions."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-page="customer-dashboard">
+    <header id="site-header" class="site-header"></header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <div class="breadcrumb-line">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Customer Dashboard</span>
+          </div>
+          <h1>Customer Dashboard</h1>
+          <p>
+            Track your upcoming trips, review booking reference numbers, and plan new Kenyan or
+            international departures.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <!-- Role-based Guard -->
+          <div id="customer-guard-panel" class="panel" hidden>
+            <span class="section-kicker">Role-Protected Route</span>
+            <h2 id="customer-guard-title">Sign In Required</h2>
+            <p id="customer-guard-message">
+              This Customer Dashboard is protected by JavaScript role checks. Please sign in with a
+              Customer account to view your reservations.
+            </p>
+            <div class="hero-cta-row">
+              <a href="auth.html" class="btn btn-primary">Go to Login Page</a>
+              <a
+                id="customer-guard-admin-link"
+                href="admin.html"
+                class="btn btn-outline"
+                hidden
+              >
+                Open Admin Dashboard
+              </a>
+            </div>
+          </div>
+
+          <!-- Customer Dashboard Content -->
+          <div id="customer-dashboard-content" hidden>
+            <div
+              class="panel panel-sky"
+              style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem;"
+            >
+              <div>
+                <span class="section-kicker">Active Session</span>
+                <div style="font-size: 1.125rem; font-weight: 700; color: var(--color-navy-900);">
+                  <span id="customer-user-name"></span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span id="customer-user-role" style="color: var(--color-sky-700);"></span>
+                </div>
+                <div
+                  id="customer-user-email"
+                  style="font-size: 0.875rem; color: var(--color-ink-600);"
+                ></div>
+              </div>
+              <div class="hero-cta-row">
+                <a href="booking.html" class="btn btn-primary btn-sm">Book New Trip</a>
+                <a href="destinations.html" class="btn btn-outline btn-sm">Explore Destinations</a>
+                <button type="button" id="customer-logout-btn" class="btn btn-danger-outline">
+                  Logout
+                </button>
+              </div>
+            </div>
+
+            <!-- Customer KPIs -->
+            <div class="kpi-strip">
+              <article class="kpi-card">
+                <div class="kpi-label">My Bookings</div>
+                <div id="cust-kpi-total" class="kpi-value">0</div>
+                <div class="kpi-sub">Total reservations</div>
+              </article>
+              <article class="kpi-card">
+                <div class="kpi-label">Confirmed Trips</div>
+                <div id="cust-kpi-confirmed" class="kpi-value">0</div>
+                <div class="kpi-sub">Ready for departure</div>
+              </article>
+              <article class="kpi-card">
+                <div class="kpi-label">Pending Review</div>
+                <div id="cust-kpi-pending" class="kpi-value">0</div>
+                <div class="kpi-sub">Awaiting confirmation</div>
+              </article>
+              <article class="kpi-card">
+                <div class="kpi-label">Total Estimated Spend</div>
+                <div id="cust-kpi-spend" class="kpi-value">KES 0</div>
+                <div class="kpi-sub">Active itineraries</div>
+              </article>
+            </div>
+
+            <!-- Customer Bookings Table -->
+            <div class="section-header" style="margin-bottom: 1.25rem;">
+              <div>
+                <span class="section-kicker">My Reservations</span>
+                <h2>Your Saved Bookings</h2>
+              </div>
+              <a href="packages.html" class="text-link">Browse all packages &rarr;</a>
+            </div>
+
+            <div id="customer-empty-bookings" class="empty-state" hidden>
+              <h3>No Bookings Recorded Yet</h3>
+              <p>
+                Bookings submitted under your email address will appear here automatically.
+              </p>
+              <a href="booking.html" class="btn btn-primary btn-sm">Book Your First Trip</a>
+            </div>
+
+            <div id="customer-bookings-table-wrap" class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Destination</th>
+                    <th>Package</th>
+                    <th>Travel Date</th>
+                    <th>Travellers</th>
+                    <th>Total Cost (KES)</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="customer-bookings-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "TRAVELNEST",
+  "description": "Explore the World, Discover Yourself. A responsive travel agency website built with HTML5, CSS3, and Vanilla JavaScript.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

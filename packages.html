@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tour Packages — TRAVELNEST</title>
+    <meta
+      name="description"
+      content="Compare curated TRAVELNEST tour packages with days, activities, accommodation details, and prices in Kenyan Shillings (KES)."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-page="packages">
+    <header id="site-header" class="site-header"></header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <div class="breadcrumb-line">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Tour Packages</span>
+          </div>
+          <h1>Curated Tour Packages</h1>
+          <p>
+            Every package includes detailed daily activities, vetted accommodation, and upfront
+            pricing in Kenyan Shillings (KES). Select Book Now to calculate your trip total.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="toolbar">
+            <div class="filter-group" role="tablist" aria-label="Filter tour packages">
+              <button type="button" class="filter-btn is-active" data-pkg-category="all">
+                All Packages
+              </button>
+              <button type="button" class="filter-btn" data-pkg-category="Safari">Safari</button>
+              <button type="button" class="filter-btn" data-pkg-category="Beach">Beach</button>
+              <button type="button" class="filter-btn" data-pkg-category="Adventure">
+                Adventure
+              </button>
+              <button type="button" class="filter-btn" data-pkg-category="International">
+                International
+              </button>
+            </div>
+
+            <div class="toolbar-search" style="max-width: 260px;">
+              <label for="pkg-sort-select" class="sr-only">Sort packages</label>
+              <select id="pkg-sort-select" class="form-control">
+                <option value="featured">Sort: Featured Order</option>
+                <option value="price-asc">Price: Low to High (KES)</option>
+                <option value="price-desc">Price: High to Low (KES)</option>
+                <option value="days-asc">Duration: Shortest First</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="results-bar">
+            <span id="pkg-results-count">Showing 12 tour packages</span>
+            <a href="booking.html" class="text-link">Go directly to booking calculator &rarr;</a>
+          </div>
+
+          <div id="packages-grid" class="grid-3"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
